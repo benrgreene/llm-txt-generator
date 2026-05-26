@@ -63,9 +63,17 @@ class LLM_Txt_Admin_Controller {
 				$clean_urls = array();
 				if ( ! empty( $section['urls'] ) && is_array( $section['urls'] ) ) {
 					foreach ( $section['urls'] as $url ) {
-						$url = esc_url_raw( trim( $url ) );
-						if ( '' !== $url ) {
-							$clean_urls[] = $url;
+						// Tolerate the legacy plain-string shape alongside the
+						// new { title, url } object.
+						if ( is_string( $url ) ) {
+							$url = array( 'title' => '', 'url' => $url );
+						}
+						$clean_url = esc_url_raw( trim( $url['url'] ?? '' ) );
+						if ( '' !== $clean_url ) {
+							$clean_urls[] = array(
+								'title' => sanitize_text_field( $url['title'] ?? '' ),
+								'url'   => $clean_url,
+							);
 						}
 					}
 				}

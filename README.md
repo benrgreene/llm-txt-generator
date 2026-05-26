@@ -16,8 +16,11 @@ upload it manually.
 - Lets you set a **Site Title** (the `#` heading) and **Site Description** (a
   `>` blockquote).
 - Lets you define any number of **Sections**. Each section becomes a `##`
-  heading followed by an optional description and a bullet list of URLs. Sections
-  and their URLs are added/removed dynamically in the form via JavaScript.
+  heading followed by an optional description and a bullet list of links. Each
+  link has a **title** and a **URL** and is rendered as a markdown link
+  (`- [Title](https://...)`); a link with no title falls back to a bare URL.
+  Sections and their links are added/removed dynamically in the form via
+  JavaScript.
 - On save, it sanitizes the input, persists it to the WordPress options table,
   and (re)writes the file to `ABSPATH . 'llms.txt'` — i.e. the install root,
   next to `wp-config.php` — so it's served at `https://yoursite.com/llms.txt`.
@@ -44,21 +47,10 @@ upload it manually.
 
 Optional section description
 
-- https://example.com/page-one
-- https://example.com/page-two
+- [Page one](https://example.com/page-one)
+- [Page two](https://example.com/page-two)
 ```
 
-## Structure
-
-- `index.php` — plugin bootstrap; wires up the admin controller.
-- `admin.php` — `LLM_Txt_Admin_Controller`: registers the admin menu, renders the
-  settings page, and handles saving + regenerating the file. Settings are stored
-  in the `llm_txt_site_title`, `llm_txt_site_description`, and `llm_txt_sections`
-  options.
-- `utilities/generate-llm-txt.php` — `llm_txt_generate_file()`, which builds the
-  markdown and writes `llms.txt`.
-- `templates/settings-page.php` — the settings form markup and the JS that
-  manages the dynamic sections/URLs.
 
 ## Notes
 

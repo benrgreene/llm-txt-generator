@@ -10,7 +10,10 @@
  *                             array(
  *                               'title'       => 'Section title',
  *                               'description' => 'Optional section description',
- *                               'urls'        => array( 'https://...', 'https://...' ),
+ *                               'urls'        => array(
+ *                                 array( 'title' => 'Link title', 'url' => 'https://...' ),
+ *                                 array( 'title' => 'Link title', 'url' => 'https://...' ),
+ *                               ),
  *                             )
  * @return bool  True on success, false if the file could not be written.
  */
@@ -40,10 +43,25 @@ function llm_txt_generate_file( $title, $description, $sections = array() ) {
 
 		$urls = isset( $section['urls'] ) ? $section['urls'] : array();
 		foreach ( $urls as $url ) {
-			if ( empty( $url ) ) {
+			// Tolerate the legacy plain-string shape alongside the new
+			// { title, url } object.
+			if ( is_string( $url ) ) {
+				$url = array( 'title' => '', 'url' => $url );
+			}
+
+			$href = isset( $url['url'] ) ? $url['url'] : '';
+			if ( empty( $href ) ) {
 				continue;
 			}
-			$lines[] = '- ' . $url;
+
+			$title = isset( $url['title'] ) ? $url['title'] : '';
+			if ( '' !== $title ) {
+				// Strip brackets so a bracketed title can't break the markdown link.
+				$title   = str_replace( array( '[', ']' ), '', $title );
+				$lines[] = '- [' . $title . '](' . $href . ')';
+			} else {
+				$lines[] = '- ' . $href;
+			}
 		}
 
 		$lines[] = '';

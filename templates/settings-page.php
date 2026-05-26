@@ -76,14 +76,25 @@
 			var sectionsEl = document.getElementById( 'llm-txt-sections' );
 
 			function addUrlInput( urlsEl, value ) {
+				// Tolerate the legacy plain-string shape and fresh empty rows.
+				if ( typeof value === 'string' || ! value ) {
+					value = { title: '', url: value || '' };
+				}
+
 				var row = document.createElement( 'div' );
 				row.className = 'llm-txt-url-row';
+
+				var titleInput = document.createElement( 'input' );
+				titleInput.type = 'text';
+				titleInput.className = 'regular-text llm-txt-url-title';
+				titleInput.placeholder = 'Link title';
+				titleInput.value = value.title || '';
 
 				var input = document.createElement( 'input' );
 				input.type = 'text';
 				input.className = 'regular-text llm-txt-url';
 				input.placeholder = 'https://example.com/page';
-				input.value = value || '';
+				input.value = value.url || '';
 
 				var remove = document.createElement( 'button' );
 				remove.type = 'button';
@@ -93,6 +104,7 @@
 					row.parentNode.removeChild( row );
 				} );
 
+				row.appendChild( titleInput );
 				row.appendChild( input );
 				row.appendChild( remove );
 				urlsEl.appendChild( row );
@@ -190,9 +202,13 @@
 				var sections = [];
 				sectionsEl.querySelectorAll( '.llm-txt-section' ).forEach( function ( section ) {
 					var urls = [];
-					section.querySelectorAll( '.llm-txt-url' ).forEach( function ( input ) {
-						var val = input.value.trim();
-						if ( val ) { urls.push( val ); }
+					section.querySelectorAll( '.llm-txt-url-row' ).forEach( function ( urlRow ) {
+						var urlVal = urlRow.querySelector( '.llm-txt-url' ).value.trim();
+						if ( ! urlVal ) { return; }
+						urls.push( {
+							title: urlRow.querySelector( '.llm-txt-url-title' ).value.trim(),
+							url: urlVal
+						} );
 					} );
 					sections.push( {
 						title: section.querySelector( '.llm-txt-title' ).value,
