@@ -41,7 +41,7 @@
 			</tbody>
 		</table>
 
-		<h2>Sections</h2>
+		<h2>Sections</h2> 
 		<p class="description">Each section becomes a <code>##</code> heading in the generated file, followed by its description and a bullet list of URLs.</p>
 
 		<div id="llm-txt-sections"></div>
@@ -60,164 +60,179 @@
 			background: #fff;
 			padding: 12px 16px;
 			margin-bottom: 16px;
-			max-width: 640px;
 		}
-		.llm-txt-section .llm-txt-field { margin-bottom: 10px; }
-		.llm-txt-section label { display: block; font-weight: 600; margin-bottom: 4px; }
-		.llm-txt-url-row { display: flex; gap: 6px; margin-bottom: 6px; }
-		.llm-txt-url-row input { flex: 1; }
-		.llm-txt-section-header { display: flex; justify-content: space-between; align-items: center; }
+		.llm-txt-section .llm-txt-field {
+			margin-bottom: 10px;
+		}
+		.llm-txt-section label {
+			display: block;
+			font-weight: 600;
+			margin-bottom: 4px;
+		}
+		.llm-txt-url-row {
+			display: flex;
+			gap: 6px;
+			margin-bottom: 6px;
+		}
+		.llm-txt-url-row input {
+			flex: 1;
+		}
+		.llm-txt-section-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
 	</style>
 
 	<script>
 		window.llmTxtSavedSections = <?php echo wp_json_encode( get_option( LLM_Txt_Admin_Controller::OPTION_SECTIONS, array() ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?>;
 
-		(function () {
-			var sectionsEl = document.getElementById( 'llm-txt-sections' );
+		(function() {
+			const sectionsEl = document.getElementById('llm-txt-sections');
 
-			function addUrlInput( urlsEl, value ) {
+			function addUrlInput(urlsEl, value) {
 				// Tolerate the legacy plain-string shape and fresh empty rows.
 				if ( typeof value === 'string' || ! value ) {
 					value = { title: '', url: value || '' };
 				}
 
-				var row = document.createElement( 'div' );
+				const row = document.createElement('div');
 				row.className = 'llm-txt-url-row';
 
-				var titleInput = document.createElement( 'input' );
+				const titleInput = document.createElement('input');
 				titleInput.type = 'text';
 				titleInput.className = 'regular-text llm-txt-url-title';
 				titleInput.placeholder = 'Link title';
 				titleInput.value = value.title || '';
 
-				var input = document.createElement( 'input' );
+				const input = document.createElement('input');
 				input.type = 'text';
 				input.className = 'regular-text llm-txt-url';
 				input.placeholder = 'https://example.com/page';
 				input.value = value.url || '';
 
-				var remove = document.createElement( 'button' );
+				const remove = document.createElement('button');
 				remove.type = 'button';
 				remove.className = 'button';
 				remove.textContent = '✕';
-				remove.addEventListener( 'click', function () {
-					row.parentNode.removeChild( row );
-				} );
+				remove.addEventListener('click', function() {
+					row.parentNode.removeChild(row);
+				});
 
-				row.appendChild( titleInput );
-				row.appendChild( input );
-				row.appendChild( remove );
-				urlsEl.appendChild( row );
+				row.appendChild(titleInput);
+				row.appendChild(input);
+				row.appendChild(remove);
+				urlsEl.appendChild(row);
 			}
 
-			function renderSection( data ) {
+			function renderSection(data) {
 				data = data || {};
 
-				var section = document.createElement( 'div' );
+				const section = document.createElement('div');
 				section.className = 'llm-txt-section';
 
-				var header = document.createElement( 'div' );
+				const header = document.createElement('div');
 				header.className = 'llm-txt-section-header';
-				var heading = document.createElement( 'strong' );
+				const heading = document.createElement('strong');
 				heading.textContent = 'Section';
-				var removeSection = document.createElement( 'button' );
+				const removeSection = document.createElement('button');
 				removeSection.type = 'button';
 				removeSection.className = 'button';
 				removeSection.textContent = 'Remove section';
-				removeSection.addEventListener( 'click', function () {
-					section.parentNode.removeChild( section );
-				} );
-				header.appendChild( heading );
-				header.appendChild( removeSection );
-				section.appendChild( header );
+				removeSection.addEventListener('click', function() {
+					section.parentNode.removeChild(section);
+				});
+				header.appendChild(heading);
+				header.appendChild(removeSection);
+				section.appendChild(header);
 
 				// Title
-				var titleField = document.createElement( 'div' );
+				const titleField = document.createElement('div');
 				titleField.className = 'llm-txt-field';
-				var titleLabel = document.createElement( 'label' );
+				const titleLabel = document.createElement('label');
 				titleLabel.textContent = 'Title';
-				var titleInput = document.createElement( 'input' );
+				const titleInput = document.createElement('input');
 				titleInput.type = 'text';
 				titleInput.className = 'regular-text llm-txt-title';
 				titleInput.value = data.title || '';
-				titleField.appendChild( titleLabel );
-				titleField.appendChild( titleInput );
-				section.appendChild( titleField );
+				titleField.appendChild(titleLabel);
+				titleField.appendChild(titleInput);
+				section.appendChild(titleField);
 
 				// Description
-				var descField = document.createElement( 'div' );
+				const descField = document.createElement('div');
 				descField.className = 'llm-txt-field';
-				var descLabel = document.createElement( 'label' );
+				const descLabel = document.createElement('label');
 				descLabel.textContent = 'Description';
-				var descInput = document.createElement( 'textarea' );
+				const descInput = document.createElement('textarea');
 				descInput.className = 'large-text llm-txt-description';
 				descInput.rows = 3;
 				descInput.value = data.description || '';
-				descField.appendChild( descLabel );
-				descField.appendChild( descInput );
-				section.appendChild( descField );
+				descField.appendChild(descLabel);
+				descField.appendChild(descInput);
+				section.appendChild(descField);
 
 				// URLs
-				var urlsField = document.createElement( 'div' );
+				const urlsField = document.createElement('div');
 				urlsField.className = 'llm-txt-field';
-				var urlsLabel = document.createElement( 'label' );
+				const urlsLabel = document.createElement('label');
 				urlsLabel.textContent = 'URLs';
-				var urlsEl = document.createElement( 'div' );
+				const urlsEl = document.createElement('div');
 				urlsEl.className = 'llm-txt-urls';
-				urlsField.appendChild( urlsLabel );
-				urlsField.appendChild( urlsEl );
+				urlsField.appendChild(urlsLabel);
+				urlsField.appendChild(urlsEl);
 
-				var urls = Array.isArray( data.urls ) ? data.urls : [];
+				const urls = Array.isArray(data.urls) ? data.urls : [];
 				if ( urls.length ) {
-					urls.forEach( function ( url ) { addUrlInput( urlsEl, url ); } );
+					urls.forEach(function(url) { addUrlInput(urlsEl, url); });
 				} else {
-					addUrlInput( urlsEl, '' );
+					addUrlInput(urlsEl, '');
 				}
 
-				var addUrlBtn = document.createElement( 'button' );
+				const addUrlBtn = document.createElement('button');
 				addUrlBtn.type = 'button';
 				addUrlBtn.className = 'button';
 				addUrlBtn.textContent = 'Add URL';
-				addUrlBtn.addEventListener( 'click', function () { addUrlInput( urlsEl, '' ); } );
-				urlsField.appendChild( addUrlBtn );
+				addUrlBtn.addEventListener('click', function() { addUrlInput(urlsEl, ''); });
+				urlsField.appendChild(addUrlBtn);
 
-				section.appendChild( urlsField );
-				sectionsEl.appendChild( section );
+				section.appendChild(urlsField);
+				sectionsEl.appendChild(section);
 			}
 
 			// Add Section button
-			document.getElementById( 'llm-txt-add-section' ).addEventListener( 'click', function () {
-				renderSection( {} );
-			} );
+			document.getElementById('llm-txt-add-section').addEventListener('click', function() {
+				renderSection({});
+			});
 
 			// Initial render: saved sections, or one empty section to start.
-			if ( Array.isArray( window.llmTxtSavedSections ) && window.llmTxtSavedSections.length ) {
-				window.llmTxtSavedSections.forEach( function ( s ) { renderSection( s ); } );
+			if ( Array.isArray(window.llmTxtSavedSections) && window.llmTxtSavedSections.length ) {
+				window.llmTxtSavedSections.forEach(function(s) { renderSection(s); });
 			} else {
-				renderSection( {} );
+				renderSection({});
 			}
 
 			// Compile section data into the hidden field on submit.
-			sectionsEl.closest( 'form' ).addEventListener( 'submit', function () {
-				var sections = [];
-				sectionsEl.querySelectorAll( '.llm-txt-section' ).forEach( function ( section ) {
-					var urls = [];
-					section.querySelectorAll( '.llm-txt-url-row' ).forEach( function ( urlRow ) {
-						var urlVal = urlRow.querySelector( '.llm-txt-url' ).value.trim();
+			sectionsEl.closest('form').addEventListener('submit', function() {
+				const sections = [];
+				sectionsEl.querySelectorAll('.llm-txt-section').forEach(function(section) {
+					const urls = [];
+					section.querySelectorAll('.llm-txt-url-row').forEach(function(urlRow) {
+						const urlVal = urlRow.querySelector('.llm-txt-url').value.trim();
 						if ( ! urlVal ) { return; }
-						urls.push( {
-							title: urlRow.querySelector( '.llm-txt-url-title' ).value.trim(),
+						urls.push({
+							title: urlRow.querySelector('.llm-txt-url-title').value.trim(),
 							url: urlVal
-						} );
-					} );
-					sections.push( {
-						title: section.querySelector( '.llm-txt-title' ).value,
-						description: section.querySelector( '.llm-txt-description' ).value,
+						});
+					});
+					sections.push({
+						title: section.querySelector('.llm-txt-title').value,
+						description: section.querySelector('.llm-txt-description').value,
 						urls: urls
-					} );
-				} );
-				document.getElementById( 'llm-txt-sections-data' ).value = JSON.stringify( sections );
-			} );
+					});
+				});
+				document.getElementById('llm-txt-sections-data').value = JSON.stringify(sections);
+			});
 		})();
 	</script>
 </div>

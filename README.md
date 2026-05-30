@@ -56,6 +56,7 @@ Optional section description
 
 - Saving is guarded by a nonce and the `manage_options` capability.
 - The file write needs the WordPress root directory to be writable by the web
-  server.
+  server. Security plugins like iThemes Security can lock down the base
+  directory and cause the write to fail, so check those if saving errors out.
 - If the sections JSON payload is malformed on submit (e.g. JS failed to run),
   the previously saved sections are preserved rather than wiped.
