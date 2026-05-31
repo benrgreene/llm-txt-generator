@@ -11,6 +11,7 @@
  */
 
 require_once __DIR__ . '/utilities/generate-llm-txt.php';
+require_once __DIR__ . '/utilities/parse-llm-txt.php';
 require_once __DIR__ . '/admin.php';
 
 $controller = new LLM_Txt_Admin_Controller();

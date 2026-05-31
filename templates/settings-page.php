@@ -54,6 +54,18 @@
 		<?php submit_button( 'Save Settings' ); ?>
 	</form>
 
+	<hr />
+	<h2>Import from existing file</h2>
+	<p class="description">
+		Read the current <code>llms.txt</code> from the site root, load its contents into
+		the settings above, and regenerate the file.
+	</p>
+	<form method="POST" action="">
+		<?php wp_nonce_field( LLM_Txt_Admin_Controller::IMPORT_NONCE_NAME ); ?>
+		<input type="hidden" name="llm_txt_import_file" value="1" />
+		<?php submit_button( 'Import from llms.txt', 'secondary' ); ?>
+	</form>
+
 	<style>
 		.llm-txt-section {
 			border: 1px solid #c3c4c7;
